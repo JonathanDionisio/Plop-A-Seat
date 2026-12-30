@@ -1,0 +1,115 @@
+/* The vehicle, drawn like a kid's crayon sketch. front-* says which way it is heading.
+   The wobbly lines come from the #crayon filter in Cabin.jsx, applied to the
+   background layers only so that names and faces stay sharp. */
+.cabin{--ink:#2b45c4;--paint:#ff8a70;isolation:isolate;position:relative;display:flex;flex-direction:column;gap:.7rem;margin:30px;padding:16px;color:#1b1b2f}
+.cabin.van{--paint:#8fb3ff}
+.cabin.bus{--paint:#ffd23f}
+.front-bottom{flex-direction:column-reverse}
+.front-left{flex-direction:row}
+.front-right{flex-direction:row-reverse}
+.cabin::before,.windscreen::before,.floor::before,.seat::before{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:inherit;filter:url(#crayon);z-index:-1}
+.cabin{border-radius:64px 72px 22px 28px}
+.front-bottom.cabin{border-radius:22px 28px 64px 72px}
+.front-left.cabin{border-radius:72px 22px 28px 64px}
+.front-right.cabin{border-radius:28px 64px 72px 22px}
+.cabin::before{background:repeating-linear-gradient(48deg,var(--paint) 0 5px,color-mix(in srgb,var(--paint) 55%,#fff) 5px 8px);outline:2px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 9px #fff,7px 10px 0 9px rgba(0,0,0,.2)}
+.windscreen{position:relative;isolation:isolate;display:grid;place-items:center;min-width:2.4rem;min-height:2.4rem;font-family:var(--plop-font-letter);color:var(--ink);border-radius:inherit}
+.windscreen::before{background:repeating-linear-gradient(-55deg,#cbe9ff 0 9px,#fff 9px 14px)}
+.front-left .windscreen,.front-right .windscreen{writing-mode:vertical-rl}
+.floor{position:relative;isolation:isolate;flex:1;display:grid;gap:.7rem .5rem;padding:.6rem;border-radius:18px 14px 20px 12px}
+.floor::before{background:#fffdf6}
+
+/* Seats */
+.seat,.driver{position:relative;min-width:0;min-height:5.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seat{isolation:isolate;font:inherit;color:inherit;padding:4px;background:none;border:0;border-radius:18px 12px 16px 14px;cursor:pointer}
+.seat::before{background:repeating-linear-gradient(40deg,#b9c8ff 0 4px,#dfe6ff 4px 7px);outline:1.5px solid var(--ink);outline-offset:-7px}
+.seat.win::before{background:repeating-linear-gradient(40deg,#a5e3c8 0 4px,#d6f5e7 4px 7px)}
+.seat.away::before{border-style:dashed}
+.seat::after{content:"";position:absolute;background:var(--ink);border-radius:9px 6px 10px 7px;filter:url(#crayon)}
+.front-top .seat::after{left:12%;right:12%;bottom:-5px;height:10px}
+.front-bottom .seat::after{left:12%;right:12%;top:-5px;height:10px}
+.front-left .seat::after{top:12%;bottom:12%;right:-5px;width:10px}
+.front-right .seat::after{top:12%;bottom:12%;left:-5px;width:10px}
+.seat>*{position:relative;z-index:1}
+.hint{font-size:.75rem;font-weight:700}
+.driver{justify-content:flex-end;font-size:.75rem}
+.driver::before{content:"";width:34px;height:34px;margin:auto auto 4px;border:4px solid var(--ink);border-radius:50% 46% 52% 48%;background:linear-gradient(var(--ink),var(--ink)) center/100% 4px no-repeat;filter:url(#crayon)}
+
+/* Tyres seen from above, rolling the same way as the vehicle. Lights are doodled circles. */
+.wheel,.light{position:absolute;border:3px solid var(--ink);filter:url(#crayon);z-index:-2}
+.wheel{width:30px;height:58px;border-radius:12px 14px 11px 15px;background:repeating-linear-gradient(35deg,#2a2a44 0 4px,#565a86 4px 7px)}
+.front-left .wheel,.front-right .wheel{width:58px;height:30px}
+.light{background:#fff6a8;z-index:1}
+.light.tail{background:#ff5a4d}
+.front-top .wheel,.front-bottom .wheel{top:18%}
+.front-top .wheel.c,.front-top .wheel.d,.front-bottom .wheel.c,.front-bottom .wheel.d{top:auto;bottom:18%}
+.front-top .wheel.a,.front-top .wheel.c,.front-bottom .wheel.a,.front-bottom .wheel.c{left:-27px}
+.front-top .wheel.b,.front-top .wheel.d,.front-bottom .wheel.b,.front-bottom .wheel.d{right:-27px}
+.front-left .wheel,.front-right .wheel{left:18%}
+.front-left .wheel.b,.front-left .wheel.d,.front-right .wheel.b,.front-right .wheel.d{left:auto;right:18%}
+.front-left .wheel.a,.front-left .wheel.b,.front-right .wheel.a,.front-right .wheel.b{top:-27px}
+.front-left .wheel.c,.front-left .wheel.d,.front-right .wheel.c,.front-right .wheel.d{bottom:-27px}
+/* Each lamp is a dome that bulges outward from its end of the vehicle */
+.front-top .light,.front-bottom .light{width:26px;height:15px;left:20%}
+.front-top .light.two,.front-bottom .light.two{left:auto;right:20%}
+.front-left .light,.front-right .light{width:15px;height:26px;top:20%}
+.front-left .light.two,.front-right .light.two{top:auto;bottom:20%}
+.front-top .head,.front-bottom .tail{top:-13px;border-radius:50% 50% 4px 4px/100% 100% 4px 4px}
+.front-top .tail,.front-bottom .head{bottom:-13px;border-radius:4px 4px 50% 50%/4px 4px 100% 100%}
+.front-left .head,.front-right .tail{left:-13px;border-radius:100% 4px 4px 100%/50% 4px 4px 50%}
+.front-left .tail,.front-right .head{right:-13px;border-radius:4px 100% 100% 4px/4px 50% 50% 4px}
+/* The road is the bottom layer, so a departing vehicle passes under everything */
+.road{position:relative;z-index:0;flex:1 1 17rem;min-width:0}
+/* The seat a dragged passenger or object will land on */
+.seat.target{outline:5px solid #ff6b35;outline-offset:3px;scale:1.07;z-index:2}
+.seat.target::before{border-style:dashed}
+/* The road is the bottom layer, so a departing vehicle passes under everything */
+.road{position:relative;z-index:0;flex:1 1 17rem;min-width:0}
+/* The seat a dragged passenger or object will land on */
+.seat.target{outline:5px solid #ff6b35;outline-offset:3px;scale:1.07;z-index:2}
+.seat.target::before{border-style:dashed}
+/* Driving away when time runs out */
+.cabin.leaving{animation:drive 1.8s ease-in forwards;--x:0;--y:-130%}
+.leaving.front-right{--x:130%;--y:0}
+.leaving.front-left{--x:-130%;--y:0}
+.leaving.front-bottom{--y:130%}
+@keyframes drive{10%,20%{rotate:-2deg}15%,25%{rotate:2deg}30%{rotate:0deg}to{translate:var(--x) var(--y);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cabin.leaving{--x:0!important;--y:0!important}}
+
+/* Driving off: all the way past the edge of the screen, toward the front */
+.cabin.leaving{--x:0px;--y:calc(-100vh - 100%);--start:0s;--back:5.2s;
+  /* drive off, wait out of sight, catch up again, then cruise */
+  animation:drive 3.2s var(--start) ease-in forwards,
+    follow 2.6s var(--back) cubic-bezier(.15,.7,.3,1) forwards,
+    cruise .45s calc(var(--back) + 2.6s) ease-in-out infinite alternate}
+.cabin.arrived{--start:.7s;--back:5.9s}
+.leaving.front-right{--x:calc(100vw + 100%);--y:0px}
+.leaving.front-left{--x:calc(-100vw - 100%);--y:0px}
+.leaving.front-bottom{--y:calc(100vh + 100%)}
+@keyframes drive{5%,13%{rotate:-2deg}9%,17%{rotate:2deg}22%{rotate:0deg;translate:0 0}to{translate:var(--x) var(--y)}}
+@media (prefers-reduced-motion:reduce){.cabin.leaving{animation:none}}
+@keyframes follow{from{translate:calc(var(--x) * -1) calc(var(--y) * -1)}to{translate:0 0}}
+@keyframes cruise{from{transform:translate(-1px,-2px) rotate(-.4deg)}to{transform:translate(1px,2px) rotate(.4deg)}}
+
+/* Rolling tyres: the tread runs toward the front */
+.leaving .wheel{background:linear-gradient(180deg,#2a2a44 0 7px,#8a8fbd 7px) 0 0/100% 12px;animation:roll-y .2s linear infinite}
+.front-left.leaving .wheel,.front-right.leaving .wheel{background:linear-gradient(90deg,#2a2a44 0 7px,#8a8fbd 7px) 0 0/12px 100%;animation-name:roll-x}
+.front-top.leaving .wheel,.front-left.leaving .wheel{animation-direction:reverse}
+@keyframes roll-x{to{background-position:12px 0}}
+@keyframes roll-y{to{background-position:0 12px}}
+
+/* Road markings rushing past, opposite to the way the vehicle is heading */
+.road.driving::before,.road.driving::after{content:"";position:absolute;z-index:-3;opacity:0;animation:appear .6s 5.2s forwards,pass-y .35s linear infinite}
+.road.driving::before{left:0;top:0;bottom:0;width:6px;background:linear-gradient(#2b45c4 0 22px,transparent 22px) 0 0/100% 40px}
+.road.driving::after{right:0;top:0;bottom:0;width:6px;background:linear-gradient(#2b45c4 0 22px,transparent 22px) 0 0/100% 40px}
+.road.to-left.driving::before,.road.to-left.driving::after,.road.to-right.driving::before,.road.to-right.driving::after{left:0;right:0;width:auto;height:6px;background:linear-gradient(90deg,#2b45c4 0 22px,transparent 22px) 0 0/40px 100%;animation-name:appear,pass-x}
+.road.to-left.driving::before,.road.to-right.driving::before{top:0;bottom:auto}
+.road.to-left.driving::after,.road.to-right.driving::after{bottom:0;top:auto}
+.road.to-bottom.driving::before,.road.to-bottom.driving::after,.road.to-right.driving::before,.road.to-right.driving::after{animation-direction:normal,reverse}
+@keyframes appear{to{opacity:.6}}
+@keyframes pass-x{to{background-position:40px 0}}
+@keyframes pass-y{to{background-position:0 40px}}
+
+/* After the ride, circle whoever was unhappy */
+.leaving .seat.sad{outline:4px dashed #e4572e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.wheel,.road::before,.road::after{animation:none!important}}

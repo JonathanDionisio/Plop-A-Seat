@@ -1,0 +1,54 @@
+.people{flex:1 1 20rem;list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.people li>button{width:100%;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;text-align:left;font:inherit;padding:.6rem;border-radius:14px 18px 12px 16px;cursor:pointer}
+.people small{margin-left:.5rem;font-weight:400}
+.says{grid-column:2;display:grid;gap:.2rem}
+.ok{color:#146c43}.no{color:#b3261e;font-weight:700}
+.held{outline:4px solid var(--plop-mustard);outline-offset:2px}
+
+.people li>button,.seat.filled{cursor:grab;user-select:none;-webkit-user-select:none}
+.face,.seat.filled{touch-action:none}
+.face *,.seat *{pointer-events:none}
+.ghost{position:fixed;translate:-50% -60%;scale:1.2;pointer-events:none;z-index:50}
+
+.seat.away{border-style:dashed}
+.ghost>*{display:block;animation:wiggle .35s ease-in-out infinite alternate}
+@keyframes wiggle{from{rotate:-14deg}to{rotate:14deg}}
+@media (prefers-reduced-motion:reduce){.ghost>*{animation:none}}
+
+.who{position:relative;display:inline-block;justify-self:start;align-self:start}
+.mood{position:absolute;right:-8px;bottom:-6px;width:26px;height:26px;fill:#ffc93c;stroke:#1b1b2f;stroke-width:1.8;stroke-linecap:round}
+.mood path{fill:none}
+.mood.happy{fill:#7ddc9a;animation:hop .5s ease-out}
+.mood.sad{fill:#ff9b8a;animation:shake .4s ease-in-out}
+@keyframes hop{50%{translate:0 -8px;scale:1.25}}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+@media (prefers-reduced-motion:reduce){.mood{animation:none!important}}
+.tray,.got{display:flex;flex-wrap:wrap;gap:.4rem}
+.tray{margin-bottom:.8rem}
+.tray button{cursor:grab;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.got{margin-top:.3rem}
+.item-icon{display:inline-block;vertical-align:middle;margin-right:.35rem;width:22px;height:22px;stroke:#1b1b2f;stroke-width:1.5;stroke-linejoin:round;pointer-events:none}
+.ghost .item-icon{width:48px;height:48px}
+.tray button:disabled{opacity:.4;cursor:not-allowed}
+
+
+/* Compact cards in columns, so a full ride fits on screen */
+.people{flex:2 1 20rem;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.5rem;align-content:start}
+.people li>button{height:100%;align-content:start;gap:.2rem .5rem;padding:.45rem}
+.people strong{align-self:center}
+.people small{display:block;margin:0}
+.says{grid-column:1/-1;font-size:.82rem;line-height:1.25;gap:.15rem}
+
+/* The list item is the card, so received objects sit inside it */
+.people li{display:flex;flex-direction:column;min-width:0;border-radius:14px 18px 12px 16px}
+.people li>button{flex:1;height:auto;background:none;border:0;color:inherit}
+.got{margin:0;padding:0 .45rem .55rem;gap:.5rem}
+.got>*{max-width:100%}
+
+/* Hover: cards lift and tilt, seats wiggle. Only for pointers that can hover. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .people li{transition:translate .18s,rotate .18s,box-shadow .18s}
+  .people li:hover{translate:0 -5px;rotate:-1.5deg;box-shadow:6px 11px 0 rgba(0,0,0,.2)}
+  .seat:hover{animation:jiggle .45s ease-in-out}
+}
+@keyframes jiggle{25%{rotate:-6deg;translate:0 -3px}60%{rotate:5deg}85%{rotate:-2deg}}
